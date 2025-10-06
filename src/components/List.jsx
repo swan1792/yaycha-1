@@ -1,0 +1,18 @@
+import React from 'react'
+
+const List = ({children})=>{
+  return (
+    <ul style={{
+      listStyle: "none",
+      padding: 0,
+      margin: 0,
+      border: "1px solid #ddd",
+      overflow: "hidden"
+    }}>
+      {children}
+    </ul>
+  )
+}
+
+
+export default List;
