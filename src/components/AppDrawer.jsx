@@ -17,13 +17,19 @@ import {
     Logout as LogoutIcon,
     PersonAdd as RegisterIcon,
     Login as LoginIcon,
+
+    
 } from "@mui/icons-material";
+
+import { useNavigate } from "react-router-dom";
 
 import { deepPurple } from "@mui/material/colors";
 import { useApp } from "../ThemedApp";
 
 export default function AppDrawer() {
     const { showDrawer, setShowDrawer, auth, setAuth } = useApp();
+
+    const navigate = useNavigate();
 
     return (
         <div>
@@ -66,7 +72,7 @@ export default function AppDrawer() {
 
                 <List>
                     <ListItem>
-                        <ListItemButton>
+                        <ListItemButton onClick={() => navigate("/")}>
                             <ListItemIcon>
                                 <HomeIcon />
                             </ListItemIcon>
@@ -78,9 +84,9 @@ export default function AppDrawer() {
                     {auth && (
                         <>
                             <ListItem>
-                                <ListItemButton>
+                                <ListItemButton onClick={()=> navigate("/profile/1")}>
                                     <ListItemIcon>
-                                        <ProfileIcon />
+                                        <PersonIcon />
                                     </ListItemIcon>
                                     <ListItemText>Profile</ListItemText>
                                 </ListItemButton>
@@ -100,7 +106,7 @@ export default function AppDrawer() {
                     {!auth && (
                         <>
                             <ListItem>
-                                <ListItemButton>
+                                <ListItemButton onClick={()=>navigate("/register")}>
                                     <ListItemIcon>
                                         <RegisterIcon />
                                     </ListItemIcon>
@@ -109,7 +115,7 @@ export default function AppDrawer() {
                             </ListItem>
 
                             <ListItem>
-                                <ListItemButton onClick={() => setAuth(true)}>
+                                <ListItemButton onClick={() => navigate("/login")}>
                                     <ListItemIcon>
                                         <LogoutIcon color="error" />
                                     </ListItemIcon>

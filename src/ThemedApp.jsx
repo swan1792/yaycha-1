@@ -1,15 +1,55 @@
 import { useState, createContext, useContext, useMemo } from "react";
 import { CssBaseline, Snackbar, ThemeProvider, createTheme } from "@mui/material";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import App from "./App";
 import AppDrawer from "./components/AppDrawer";
 import { deepPurple, grey } from "@mui/material/colors";
-
+import Template from "./Template";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Profile from "./pages/Profile";
+import Comments from "./pages/Comments";
+import Likes from "./pages/Likes";
 
 const AppContext = createContext();
 
 export function useApp() {
     return useContext(AppContext);
 }
+
+const router = createBrowserRouter([
+    {
+        path: "/",
+        element: <Template/>,
+        children: [
+            {
+                path: "/",
+                element: <Home/>,
+            },
+            {
+                path:"/login",
+                element: <Login/>
+            },
+            {
+                path:"/register",
+                element: <Register/>
+            },
+            {
+                path: "/profile/:id",
+                element: <Profile/>,
+            },
+            {
+                path: "/comments/:id",
+                element: <Comments/>
+            },
+            {
+                path: "/likes/:id",
+                element: <Likes/>,
+            }
+        ]
+    }
+])
 
 export default function ThemedApp() {
     const [showForm, setShowForm] = useState(false);
@@ -43,10 +83,8 @@ export default function ThemedApp() {
                 globalMsg, setGlobalMsg,
                 auth, setAuth,
             }}>
-                <App />
-                <AppDrawer/>
 
-                <Snackbar 
+                {/* <Snackbar 
                 anchorOrigin={{
                     horizontal: "center",
                     vertical: "bottom",
@@ -59,7 +97,9 @@ export default function ThemedApp() {
                 ContentProps={{
                     sx: {color: "purple"}
                 }}
-                />
+                /> */}
+
+                <RouterProvider router={router}/>
                 <CssBaseline />
             </AppContext.Provider>
         </ThemeProvider>
